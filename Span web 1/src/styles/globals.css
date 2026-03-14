@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --teal:    #3d9cb0;
+  --teal2:   #5ab3c6;
+  --muted:   #98b7b9;
+  --navy:    #1a2e38;
+  --light:   #f4f9fb;
+  --lighter: #e8f4f7;
+}
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #ffffff;
+    color: #1a2e38;
+    overflow-x: hidden;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'League Spartan', sans-serif;
+    line-height: 1.12;
+    color: #1a2e38;
+  }
+
+  ::selection {
+    background: rgba(61, 156, 176, 0.2);
+    color: #1a2e38;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #f4f9fb; }
+  ::-webkit-scrollbar-thumb { background: #3d9cb0; border-radius: 2px; }
+}
+
+@layer components {
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    @apply flex items-center gap-2.5 font-poppins text-[0.67rem] tracking-[0.18em] uppercase text-span-teal mb-3;
+  }
+  .sec-label::before {
+    content: '';
+    @apply block w-6 h-px bg-span-teal flex-shrink-0;
+  }
+
+  /* ── SECTION TITLE ── */
+  .sec-title {
+    @apply font-spartan font-bold text-span-navy leading-tight;
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  }
+  .sec-title em {
+    @apply not-italic text-span-teal;
+  }
+
+  /* ── SECTION SUB ── */
+  .sec-sub {
+    @apply font-poppins text-[0.95rem] font-light leading-[1.78] text-span-navy/60 mt-3;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-span-teal text-white font-spartan font-semibold text-sm tracking-wide rounded-sm
+           transition-all duration-200 hover:bg-span-teal2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-span-teal/25
+           focus:outline-none focus:ring-2 focus:ring-span-teal focus:ring-offset-2;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 border border-span-teal/30 text-span-navy font-spartan font-semibold text-sm tracking-wide rounded-sm
+           transition-all duration-200 hover:border-span-teal hover:text-span-teal
+           focus:outline-none focus:ring-2 focus:ring-span-teal focus:ring-offset-2;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    @apply bg-white border border-span-teal/15 rounded-xl p-7 transition-all duration-300
+           hover:-translate-y-1 hover:shadow-xl hover:shadow-span-teal/10 hover:border-span-teal/30;
+  }
+  .card-teal {
+    @apply bg-gradient-to-br from-span-teal/8 to-white border border-span-teal/25 rounded-xl p-7;
+  }
+
+  /* ── TAG ── */
+  .tag {
+    @apply inline-block font-poppins text-[0.6rem] tracking-[0.1em] uppercase text-span-teal
+           bg-span-teal/8 border border-span-teal/18 px-2.5 py-1 rounded-sm mb-3;
+  }
+
+  /* ── DIVIDER LINE ── */
+  .divider {
+    @apply h-px bg-span-teal/10 my-5;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+}
